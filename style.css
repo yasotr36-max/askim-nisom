@@ -1,0 +1,174 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Poppins", "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* BAŞLIK */
+.love-title {
+    margin: 20px 10px;
+    font-size: 34px;
+    color: #b3005e;
+}
+
+/* SAYAÇ */
+.counter {
+    background: rgba(255,255,255,0.6);
+    display: inline-block;
+    padding: 15px 25px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    margin-bottom: 20px;
+}
+
+.counter h2 {
+    margin: 0 0 8px;
+    color: #a0004d;
+}
+
+#time {
+    font-weight: bold;
+    color: #5c0031;
+}
+
+/* SLIDER */
+.slider-container {
+    width: 90%;
+    max-width: 420px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 30px;
+}
+
+.slider {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.slider img {
+    width: 100%;
+    max-height: 500px;
+    height: auto;
+    object-fit: contain; /* 🔥 FOTO BOZULMAZ */
+    flex-shrink: 0;
+    border-radius: 30px;
+    background: #000;
+}
+
+/* BUTONLAR */
+.buttons {
+    margin: 20px 0 30px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.buttons button {
+    padding: 12px 22px;
+    font-size: 16px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #ff5fa2, #ff85b3);
+    box-shadow: 0 8px 18px rgba(255,0,120,0.4);
+}
+
+.buttons button:active {
+    transform: scale(0.95);
+}
+
+/* KALPLER */
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 22px;
+    animation: rise 6s linear infinite;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* PATLAMA */
+#loveExplosion {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: linear-gradient(135deg, #ff5fa2, #ff85b3);
+    color: white;
+    font-size: 40px;
+    padding: 30px 45px;
+    border-radius: 40px;
+    z-index: 9999;
+    transition: transform 0.5s ease;
+}
+
+/* ŞİFRE EKRANI */
+#passwordScreen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+}
+
+.password-box {
+    background: white;
+    padding: 35px;
+    border-radius: 30px;
+    width: 90%;
+    max-width: 340px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.password-box h2 {
+    color: #b3005e;
+    margin-bottom: 10px;
+}
+
+.password-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 25px;
+    border: 2px solid #ff85b3;
+    font-size: 16px;
+}
+
+.password-box button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    background: linear-gradient(135deg, #ff5fa2, #ff85b3);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#errorMsg {
+    margin-top: 10px;
+    color: red;
+}

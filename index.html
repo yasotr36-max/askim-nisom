@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>💖 Bizim Hikayemiz 💖</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- 🌸 HOŞ GELDİN EKRANI -->
+<div id="welcomeScreen">
+    <div class="welcome-box">
+        <h1>💖 Hoş Geldin Aşkım 💖</h1>
+        <p>Bu site sadece sana özel...</p>
+    </div>
+</div>
+<!-- 🔐 ŞİFRE EKRANI -->
+<div id="passwordScreen">
+    <div class="password-box">
+        <h2>💖 Özel Bir Site 💖</h2>
+        <p>Şifreyi gir 😏</p>
+        <input type="password" id="passwordInput" placeholder="Şifre">
+        <button onclick="checkPassword()">Giriş</button>
+        <p id="errorMsg"></p>
+    </div>
+</div>
+
+<!-- 🎵 MÜZİK -->
+<audio id="bgMusic" loop>
+    <source src="music/BLOK3 - KUSURA BAKMA .mp3" type="audio/mpeg">
+</audio>
+
+<h1 class="love-title">💞 Bizim Anılarımız 💞</h1>
+
+<!-- ⏳ SAYAÇ -->
+<div class="counter">
+    <h2>Birlikte Geçen Zaman 💕</h2>
+    <div id="time"></div>
+</div>
+
+<!-- 📸 SLIDER -->
+<div class="slider-container">
+    <div class="slider" id="slider">
+        <!-- 30 FOTO -->
+        <img src="images/foto1.jpg">
+        <img src="images/foto2.jpg">
+        <img src="images/foto3.jpg">
+        <img src="images/foto4.jpg">
+        <img src="images/foto5.jpg">
+        <img src="images/foto6.jpg">
+        <img src="images/foto7.jpg">
+        <img src="images/foto8.jpg">
+        <img src="images/foto9.jpg">
+        <img src="images/foto10.jpg">
+        <img src="images/foto11.jpg">
+        <img src="images/foto12.jpg">
+        <img src="images/foto13.jpg">
+        <img src="images/foto14.jpg">
+        <img src="images/foto15.jpg">
+        <img src="images/foto16.jpg">
+        <img src="images/foto17.jpg">
+        <img src="images/foto18.jpg">
+        <img src="images/foto19.jpg">
+        <img src="images/foto20.jpg">
+        <img src="images/foto21.jpg">
+        <img src="images/foto22.jpg">
+        <img src="images/foto23.jpg">
+        <img src="images/foto24.jpg">
+        <img src="images/foto25.jpg">
+        <img src="images/foto26.jpg">
+        <img src="images/foto27.jpg">
+        <img src="images/foto28.jpg">
+        <img src="images/foto29.jpg">
+        <img src="images/foto30.jpg">
+    </div>
+</div>
+
+<!-- 🎛 BUTONLAR -->
+<div class="buttons">
+    <button onclick="prev()">⬅ Önceki</button>
+    <button onclick="next()">Sonraki ➡</button>
+    <button onclick="explode()">💥 Sürpriz</button>
+</div>
+
+<!-- ❤️ KALPLER -->
+<div class="hearts" id="hearts"></div>
+
+<!-- 💥 PATLAMA -->
+<div id="loveExplosion">SENİ ÇOK SEVİYORUM NİSOŞUM 💖</div>
+
+<script>
+/* 🔐 ŞİFRE */
+const correctPassword = "PEMBE"; // BURAYI DEĞİŞTİR
+
+function checkPassword() {
+    const input = document.getElementById("passwordInput").value;
+    const error = document.getElementById("errorMsg");
+    if (input === correctPassword) {
+        document.getElementById("passwordScreen").style.display = "none";
+        document.getElementById("bgMusic").play();
+    } else {
+        error.innerText = "Şifre yanlış 😜 senin en sevdiğin renk ipucu : (PEMBE) :)";
+    }
+}
+
+/* 📸 SLIDER */
+let index = 0;
+const slider = document.getElementById("slider");
+const total = slider.children.length;
+
+function next() {
+    index = (index + 1) % total;
+    slider.style.transform = `translateX(-${index * 100}%)`;
+}
+
+function prev() {
+    index = (index - 1 + total) % total;
+    slider.style.transform = `translateX(-${index * 100}%)`;
+}
+
+/* ❤️ KALPLER */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.getElementById("hearts").appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 400);
+
+/* 💥 PATLAMA */
+function explode() {
+    const boom = document.getElementById("loveExplosion");
+    boom.style.transform = "translate(-50%, -50%) scale(1)";
+    setTimeout(() => {
+        boom.style.transform = "translate(-50%, -50%) scale(0)";
+    }, 2000);
+}
+
+/* ⏳ SAYAÇ */
+const startDate = new Date("2024-08-23"); // TARİHİ DEĞİŞTİR
+
+setInterval(() => {
+    const now = new Date();
+    const diff = now - startDate;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    document.getElementById("time").innerText = days + " gün 💖";
+}, 1000);
+</script>
+
+</body>
+</html>
